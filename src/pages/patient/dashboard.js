@@ -28,7 +28,6 @@ export default function PatientDashboard() {
 
   const handleSelectMedicine = (medicineId) => {
     setSelectedMedicine(medicineId);
-    // Get all pharmacies that have this medicine in stock
     const inventory = PHARMACY_INVENTORY.filter(inv => inv.medicine_id === medicineId);
     const comparison = inventory.map(inv => ({
       pharmacy_id: inv.pharmacy_id,
@@ -171,15 +170,6 @@ export default function PatientDashboard() {
                         </div>
                       </div>
                     ))}
-
-                    {/* Best Price Highlight */}
-                    {priceComparison.length > 0 && (
-                      <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
-                        <p className="text-sm text-gray-600">
-                          💰 Cheapest price: <span className="font-bold text-green-600">{Math.min(...priceComparison.map(p => p.price))} RWF</span>
-                        </p>
-                      </div>
-                    )}
                   </div>
                 )}
               </Card>
@@ -193,7 +183,6 @@ export default function PatientDashboard() {
           </div>
         </div>
 
-        {/* Medicine Details */}
         {selectedMedicine && (
           <Card className="mt-8">
             <h3 className="text-2xl font-bold mb-4">ℹ️ About This Medicine</h3>
@@ -214,102 +203,3 @@ export default function PatientDashboard() {
   );
 }
 
-          <SearchBar onSearch={handleSearch} placeholder="Search by medicine name..." />
-        </Card>
-
-        {/* Filters */}
-        <Card className="mb-8">
-          <h3 className="text-lg font-bold mb-4">Filter by Insurance</h3>
-          <select
-            value={insuranceFilter}
-            onChange={(e) => setInsuranceFilter(e.target.value)}
-            className="input-field"
-          >
-            <option value="">All Insurance Companies</option>
-            {insuranceCompanies.map((ins) => (
-              <option key={ins.id} value={ins.name}>
-                {ins.name}
-              </option>
-            ))}
-          </select>
-        </Card>
-
-        {/* Medicines List */}
-        {medicines.length > 0 && (
-          <Card className="mb-8">
-            <h3 className="text-lg font-bold mb-4">Available Medicines</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {medicines.map((med) => (
-                <button
-                  key={med.id}
-                  onClick={() => handleSelectMedicine(med.id)}
-                  className={`p-4 rounded-lg border-2 transition text-left ${
-                    selectedMedicine === med.id
-                      ? 'border-green-500 bg-green-50'
-                      : 'border-gray-200 hover:border-green-300'
-                  }`}
-                >
-                  <p className="font-semibold">{med.name}</p>
-                  <p className="text-sm text-gray-600">Click to see prices</p>
-                </button>
-              ))}
-            </div>
-          </Card>
-        )}
-
-        {/* Price Comparison */}
-        {priceComparison.length > 0 && (
-          <Card>
-            <h3 className="text-lg font-bold mb-4">💰 Price Comparison</h3>
-            <div className="space-y-4">
-              {priceComparison.map((item) => (
-                <div key={item.id} className="p-4 border border-gray-200 rounded-lg hover:bg-green-50 transition">
-                  <div className="flex justify-between items-start mb-2">
-                    <div>
-                      <h4 className="font-bold text-lg">{item.name}</h4>
-                      <p className="text-gray-600">{item.pharmacy_name}</p>
-                      <p className="text-sm text-gray-500">📍 {item.location}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-2xl font-bold text-green-600">{item.price} RWF</p>
-                      <p className="text-sm text-gray-600">Stock: {item.stock}</p>
-                    </div>
-                  </div>
-                  {item.accepted_insurance && item.accepted_insurance.length > 0 && (
-                    <p className="text-sm text-blue-600 mt-2">
-                      🛡️ Insurance: {item.accepted_insurance.join(', ')}
-                    </p>
-                  )}
-                  <button className="mt-3 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg text-sm font-semibold transition">
-                    View Details
-                  </button>
-                </div>
-              ))}
-            </div>
-          </Card>
-        )}
-
-        {/* Nearby Pharmacies */}
-        {pharmacies.length > 0 && !selectedMedicine && (
-          <Card>
-            <h3 className="text-lg font-bold mb-4">🏪 Nearby Pharmacies</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {pharmacies.map((pharmacy) => (
-                <Card key={pharmacy.id} className="border-2 border-green-100">
-                  <h4 className="font-bold text-lg mb-2">{pharmacy.name}</h4>
-                  <p className="text-gray-600 text-sm">📍 {pharmacy.location}</p>
-                  <p className="text-gray-600 text-sm">📞 {pharmacy.phone}</p>
-                  {pharmacy.accepted_insurance && pharmacy.accepted_insurance.length > 0 && (
-                    <p className="text-sm text-blue-600 mt-2">
-                      Accepts: {pharmacy.accepted_insurance.join(', ')}
-                    </p>
-                  )}
-                </Card>
-              ))}
-            </div>
-          </Card>
-        )}
-      </div>
-    </Layout>
-  );
-}
